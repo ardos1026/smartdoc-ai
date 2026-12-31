@@ -33,7 +33,7 @@ def ask_gemini(prompt, max_retries=3):
     for attempt in range(max_retries):
         try:
             interaction = client.interactions.create(
-                model="gemini-3.8-flash",
+                model="gemini-3.5-flash-lite",
                 input=prompt,
             )
 
@@ -52,12 +52,11 @@ def ask_gemini(prompt, max_retries=3):
 
             if is_temporary_error:
                 logger.warning(
-                "Gemini temporary error detected: %s | retry=%d/%d",
-                error_message,
-                attempt + 1,
-                max_retries,
+                    "Gemini temporary error detected: %s | retry=%d/%d",
+                    error_message,
+                    attempt + 1,
+                    max_retries,
                 )
-
 
             if not is_temporary_error:
                 raise
